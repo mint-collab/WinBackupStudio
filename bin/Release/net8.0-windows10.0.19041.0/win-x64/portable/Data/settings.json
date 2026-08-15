@@ -1,0 +1,8 @@
+{
+  "maxConcurrentJobs": 1,
+  "minimizeToTray": true,
+  "darkMode": true,
+  "retentionCount": 10,
+  "defaultDestination": "",
+  "logRetentionDays": 30
+}

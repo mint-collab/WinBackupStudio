@@ -1,0 +1,177 @@
+<UserControl x:Class="BackupTool.Views.NewJobView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,24,36,24">
+        <StackPanel MaxWidth="820">
+            <TextBlock Text="新建备份任务" Style="{StaticResource HeadingText}"/>
+            <TextBlock Text="配置备份内容、目标、加密与计划" Style="{StaticResource CaptionText}" Margin="0,4,0,24"/>
+
+            <!-- 基本信息 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="基本信息" Style="{StaticResource SubheadingText}" Margin="0,0,0,16"/>
+                    <TextBlock Text="任务名称" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                    <TextBox x:Name="TxtName" Style="{StaticResource TextBoxStyle}" Margin="0,0,0,16"/>
+
+                    <Grid Margin="0,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="备份类型" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="CmbType" Style="{StaticResource ComboBoxStyle}" SelectionChanged="CmbType_Changed">
+                                <ComboBoxItem Content="完整备份" Tag="Full"/>
+                                <ComboBoxItem Content="增量备份" Tag="Incremental"/>
+                                <ComboBoxItem Content="差异备份" Tag="Differential"/>
+                                <ComboBoxItem Content="选择性备份" Tag="Selective"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="优先级" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="CmbPriority" Style="{StaticResource ComboBoxStyle}">
+                                <ComboBoxItem Content="低" Tag="Low"/>
+                                <ComboBoxItem Content="普通" Tag="Normal" IsSelected="True"/>
+                                <ComboBoxItem Content="高" Tag="High"/>
+                                <ComboBoxItem Content="紧急" Tag="Critical"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="TxtTypeHint" TextWrapping="Wrap" Margin="0,12,0,0"
+                               Foreground="{StaticResource TextTertiaryBrush}" FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 备份源 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="备份源" Style="{StaticResource SubheadingText}" VerticalAlignment="Center"/>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource SecondaryButton}" Click="BtnAddFolder_Click" Content="添加文件夹" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource SecondaryButton}" Click="BtnAddFile_Click" Content="添加文件"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ListBox x:Name="LstSources" MinHeight="80" MaxHeight="180"
+                             Background="#1B1B1B" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets"
+                                               VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource AccentBrush}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <Button Grid.Column="2" Style="{StaticResource SecondaryButton}"
+                                            Click="BtnRemoveSource_Click" Tag="{Binding}" Content="移除" Margin="8,0,0,0" MinWidth="56"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="TxtSelectiveHint" Visibility="Collapsed" Margin="0,8,0,0"
+                               Foreground="{StaticResource WarningBrush}" FontSize="12"
+                               Text="选择性备份：在运行任务时将弹出文件选择窗口勾选要备份的文件。"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 目标与归档 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="备份目标" Style="{StaticResource SubheadingText}" Margin="0,0,0,12"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Click="BtnBrowseDest_Click"
+                                Content="浏览…" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtDestination" Style="{StaticResource TextBoxStyle}"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 选项 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="备份选项" Style="{StaticResource SubheadingText}" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox x:Name="ChkCompress" Style="{StaticResource Win11CheckBox}" Content="启用压缩" IsChecked="True"
+                                  Checked="ChkCompress_Changed" Unchecked="ChkCompress_Changed" VerticalAlignment="Center"/>
+                        <TextBlock Text="压缩级别" Style="{StaticResource CaptionText}" Margin="24,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CmbLevel" Style="{StaticResource ComboBoxStyle}" MinWidth="120">
+                            <ComboBoxItem Content="最快" Tag="Fastest"/>
+                            <ComboBoxItem Content="最佳" Tag="Optimal" IsSelected="True"/>
+                            <ComboBoxItem Content="最小体积" Tag="SmallestSize"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <CheckBox x:Name="ChkEncrypt" Style="{StaticResource Win11CheckBox}" Content="启用加密（AES-256）"
+                              Checked="ChkEncrypt_Changed" Unchecked="ChkEncrypt_Changed" Margin="0,0,0,10"/>
+                    <StackPanel x:Name="PnlPassword" Visibility="Collapsed" Margin="24,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="加密口令" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                                <PasswordBox x:Name="TxtPassword" Style="{StaticResource PasswordBoxStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="确认口令" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                                <PasswordBox x:Name="TxtPasswordConfirm" Style="{StaticResource PasswordBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="⚠ 口令无法找回，请妥善保管。加密归档恢复时需要此口令。" FontSize="11"
+                                   Foreground="{StaticResource WarningBrush}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <CheckBox x:Name="ChkVerify" Style="{StaticResource Win11CheckBox}" Content="备份后自动验证数据完整性"
+                              IsChecked="True" Margin="0,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 计划 -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="定时计划" Style="{StaticResource SubheadingText}" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="频率" Style="{StaticResource CaptionText}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CmbFreq" Style="{StaticResource ComboBoxStyle}" MinWidth="120" SelectionChanged="CmbFreq_Changed">
+                            <ComboBoxItem Content="手动" Tag="None" IsSelected="True"/>
+                            <ComboBoxItem Content="仅一次" Tag="Once"/>
+                            <ComboBoxItem Content="每小时" Tag="Hourly"/>
+                            <ComboBoxItem Content="每天" Tag="Daily"/>
+                            <ComboBoxItem Content="每周" Tag="Weekly"/>
+                            <ComboBoxItem Content="每月" Tag="Monthly"/>
+                        </ComboBox>
+                        <TextBlock Text="时间" Style="{StaticResource CaptionText}" Margin="24,0,8,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtTime" Style="{StaticResource TextBoxStyle}" Width="100" Text="03:00"/>
+                    </StackPanel>
+                    <StackPanel x:Name="PnlWeekly" Visibility="Collapsed" Orientation="Horizontal">
+                        <TextBlock Text="星期" Style="{StaticResource CaptionText}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CmbDow" Style="{StaticResource ComboBoxStyle}" MinWidth="100">
+                            <ComboBoxItem Content="周日" Tag="0"/>
+                            <ComboBoxItem Content="周一" Tag="1" IsSelected="True"/>
+                            <ComboBoxItem Content="周二" Tag="2"/>
+                            <ComboBoxItem Content="周三" Tag="3"/>
+                            <ComboBoxItem Content="周四" Tag="4"/>
+                            <ComboBoxItem Content="周五" Tag="5"/>
+                            <ComboBoxItem Content="周六" Tag="6"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel x:Name="PnlMonthly" Visibility="Collapsed" Orientation="Horizontal">
+                        <TextBlock Text="每月" Style="{StaticResource CaptionText}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="CmbDom" Style="{StaticResource ComboBoxStyle}" MinWidth="80"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 操作按钮 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SecondaryButton}" Click="BtnCancel_Click" Content="取消" Margin="0,0,12,0" MinWidth="100"/>
+                <Button x:Name="BtnSave" Style="{StaticResource PrimaryButton}" Click="BtnSave_Click" Content="保存任务" MinWidth="120"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

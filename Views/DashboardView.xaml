@@ -1,0 +1,127 @@
+<UserControl x:Class="BackupTool.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,24,36,24">
+        <StackPanel>
+            <!-- 标题区 -->
+            <DockPanel Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="仪表板" Style="{StaticResource HeadingText}"/>
+                    <TextBlock Text="概览你的备份任务与运行状态" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="BtnNew" Style="{StaticResource PrimaryButton}" Click="BtnNew_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE710;" FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets"
+                                       FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="新建备份任务" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- 统计卡片 -->
+            <UniformGrid Columns="4" Margin="0,0,0,24">
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="任务总数" Style="{StaticResource CaptionText}"/>
+                        <TextBlock x:Name="StatTotal" Text="0" FontSize="32" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="已完成" Style="{StaticResource CaptionText}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <TextBlock x:Name="StatCompleted" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="运行中" Style="{StaticResource CaptionText}"/>
+                        <TextBlock x:Name="StatRunning" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="{StaticResource InfoBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="12,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="失败" Style="{StaticResource CaptionText}"/>
+                        <TextBlock x:Name="StatFailed" Text="0" FontSize="32" FontWeight="SemiBold" Foreground="{StaticResource ErrorBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- 任务列表 -->
+            <DockPanel Margin="0,0,0,12">
+                <TextBlock Text="备份任务" Style="{StaticResource SubheadingText}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtEmpty" DockPanel.Dock="Right" HorizontalAlignment="Right"
+                           Text="还没有任务，点击右上角创建第一个备份任务。"
+                           Foreground="{StaticResource TextTertiaryBrush}" FontSize="12"/>
+            </DockPanel>
+
+            <ItemsControl x:Name="JobsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ListItem}" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"
+                                                   VerticalAlignment="Center"/>
+                                        <Border Style="{StaticResource Badge}" HorizontalAlignment="Left"
+                                                Margin="10,0,0,0" VerticalAlignment="Center"
+                                                Background="{Binding BadgeColor}">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="White"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding TypeText}" HorizontalAlignment="Right"
+                                                   Foreground="{StaticResource TextTertiaryBrush}" FontSize="12"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding StatusMessage}" FontSize="12"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,4,0,8" TextTrimming="CharacterEllipsis"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ProgressBar Style="{StaticResource ProgressBarStyle}"
+                                                     Value="{Binding Progress}" Maximum="100" Grid.Column="0"
+                                                     VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding ProgressText}"
+                                                   FontSize="11" Foreground="{StaticResource TextTertiaryBrush}"
+                                                   Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <TextBlock Text="{Binding SourceSummary}" FontSize="11"
+                                                   Foreground="{StaticResource TextTertiaryBrush}"/>
+                                        <TextBlock Text="{Binding SizeText}" FontSize="11" Margin="16,0,0,0"
+                                                   Foreground="{StaticResource TextTertiaryBrush}"/>
+                                        <TextBlock Text="{Binding NextRunText}" FontSize="11" Margin="16,0,0,0"
+                                                   Foreground="{StaticResource TextTertiaryBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                                            Margin="16,0,0,0">
+                                    <Button Style="{StaticResource SecondaryButton}" Click="BtnRun_Click"
+                                            Tag="{Binding Job}" Content="运行" Margin="0,0,8,0" MinWidth="64"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Click="BtnEdit_Click"
+                                            Tag="{Binding Job}" Content="编辑" Margin="0,0,8,0" MinWidth="64"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Click="BtnCancel_Click"
+                                            Tag="{Binding Job}" Content="取消" Margin="0,0,8,0" MinWidth="64"/>
+                                    <Button Style="{StaticResource SecondaryButton}" Click="BtnDelete_Click"
+                                            Tag="{Binding Job}" Content="删除" MinWidth="64"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,116 @@
+<UserControl x:Class="BackupTool.Views.HelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,24,36,24">
+        <StackPanel MaxWidth="860">
+            <TextBlock Text="帮助与使用指南" Style="{StaticResource HeadingText}"/>
+            <TextBlock Text="WinBackup Studio 完整使用说明" Style="{StaticResource CaptionText}" Margin="0,4,0,24"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="一、快速开始" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        1. 在「新建任务」中填写任务名称，选择备份类型。<LineBreak/>
+                        2. 点击「添加文件夹」或「添加文件」选择要备份的内容。<LineBreak/>
+                        3. 点击「浏览…」选择备份目标文件夹（建议使用独立磁盘或外置存储）。<LineBreak/>
+                        4. 根据需要启用压缩、加密（AES-256）与备份后验证。<LineBreak/>
+                        5. 在「定时计划」中选择频率，或保留「手动」由你在仪表板手动运行。<LineBreak/>
+                        6. 点击「保存任务」，在仪表板点击「运行」即可开始备份。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="二、备份类型说明" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        • 完整备份：备份所有选定内容，体积最大、最可靠，是增量/差异备份的基准。<LineBreak/>
+                        • 增量备份：仅备份自「上一次任意备份」后变化的文件，体积最小、速度最快；恢复时需要完整备份和全部增量链。<LineBreak/>
+                        • 差异备份：仅备份自「上一次完整备份」后变化的文件，恢复只需完整备份 + 最近一份差异。<LineBreak/>
+                        • 选择性备份：仅备份运行时勾选的文件，适合少量重要文件的快速保护。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="三、加密与压缩" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        • 启用加密后，归档将使用 AES-256-CBC 加密，口令通过 PBKDF2-SHA256 派生（10 万次迭代）。<LineBreak/>
+                        • 口令无法找回，恢复与验证时必须输入正确口令，请务必妥善保管。<LineBreak/>
+                        • 压缩级别「最快」优先速度，「最小体积」优先空间占用，「最佳」为平衡选项。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="四、恢复流程" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        1. 进入「恢复」页面，点击「浏览…」选择归档文件（.zip 或 .enc）。<LineBreak/>
+                        2. 若归档已加密，输入口令。<LineBreak/>
+                        3. 选择恢复目标文件夹。<LineBreak/>
+                        4. 可先点击「验证完整性」确认归档未损坏，再点击「开始恢复」。<LineBreak/>
+                        5. 对于增量/差异备份，引擎会自动先恢复其基准完整备份，再覆盖较新的文件。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="五、数据完整性验证" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        每个归档都附带清单文件（.manifest.json），记录文件相对路径、大小、最后修改时间与 SHA-256 哈希。<LineBreak/>
+                        验证时会逐一比对归档内文件的哈希，发现缺失或损坏将列出问题文件清单。建议在关键备份后始终执行验证。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="六、定时自动备份" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        在新建/编辑任务时设置频率（每小时/每天/每周/每月/仅一次）。调度器每分钟检查到点任务并自动入队执行。<LineBreak/>
+                        可在「定时计划」页面统一查看所有任务的下次运行时间，并快速启用/停用。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="七、任务优先级与并发" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        任务优先级从低到高为：低 / 普通 / 高 / 紧急。高优先级任务会优先出队执行。<LineBreak/>
+                        在「设置」中可调整最大并发任务数（1~4）。建议在性能较弱的设备上保持 1，以避免磁盘 I/O 争用。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="八、日志与排错" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        所有操作均记录日志，可在「日志」页面实时查看，或点击「打开日志文件夹」查看历史文件。<LineBreak/>
+                        日志文件存储于：%LocalAppData%\WinBackupStudio\Logs\<LineBreak/>
+                        任务数据存储于：%LocalAppData%\WinBackupStudio\Data\
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="九、常见问题" Style="{StaticResource SubheadingText}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Foreground="{StaticResource TextSecondaryBrush}">
+                        Q: 增量/差异备份首次无法选择？<LineBreak/>
+                        A: 需先执行一次完整备份作为基准，否则会自动转为完整备份。<LineBreak/><LineBreak/>
+                        Q: 忘记加密口令怎么办？<LineBreak/>
+                        A: 加密口令无法找回，请务必妥善保管，否则归档将无法恢复。<LineBreak/><LineBreak/>
+                        Q: 恢复时提示缺少基准归档？<LineBreak/>
+                        A: 增量/差异备份的基准完整备份必须位于同一目标目录中，请勿单独移动或删除。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
